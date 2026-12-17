@@ -130,8 +130,8 @@ form.addEventListener("submit", (e) => {
   submitBtn.textContent = "Sending...";
 
   emailjs.send(
-    'service_8spgwho',
-    'template_7difw1j',
+    'service_ffwapan',      //  Service ID
+    'template_bpmsnb6',     // Template ID
     { from_name: name, from_email: email, message: message }
   )
   .then(() => {
@@ -140,7 +140,7 @@ form.addEventListener("submit", (e) => {
   })
   .catch((error) => {
     showStatus("Something went wrong. Please try again.", "error");
-    console.log(error);
+    console.log("EmailJS error:", error.status, error.text);
   })
   .finally(() => {
     submitBtn.disabled = false;
